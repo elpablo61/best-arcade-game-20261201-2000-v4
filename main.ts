@@ -1,5 +1,10 @@
 // Chroma Surge — entry program (Node 22, standard library only).
 //
+// Chroma Surge is a twin-flame lantern arcade: you guide a lantern
+// carrying twin flames through a rising surge of colour — keep both
+// flames lit and in step as the pace builds. The full rules, scoring
+// and controls are implemented in the game itself (game/).
+//
 // The game lives in game/ as plain static files: index.html plus ES
 // modules, no build step, no network request. This program hands it in:
 // it copies game/ and screenshots/ beside this file into the output
@@ -40,6 +45,12 @@ const caps: DossierCaps = {
 };
 
 function handIn(): void {
+  // Guard: never hand in an entry without its game folder at all.
+  if (!existsSync(join(here, 'game'))) {
+    console.error('main.ts: game/ directory is missing — refusing an empty entry.');
+    process.exitCode = 1;
+    return;
+  }
   // Guard: never hand in an entry without its game and its cover shot.
   if (!existsSync(join(here, 'game', 'index.html'))) {
     console.error('main.ts: game/index.html is missing — refusing an empty entry.');
